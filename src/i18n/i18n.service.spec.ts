@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { I18nService } from './i18n.service';
-import { dictionariesMap } from './index';
-
+import { dictionariesMap, Languages } from './index';
 
 describe('I18nService', () => {
   let service: I18nService;
@@ -9,44 +8,57 @@ describe('I18nService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = TestBed.inject(I18nService);
+    localStorage.clear();
   });
 
   it('should be created', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should return translated string for key', () => {
-    service.setLocale('en');
+  it('should return string translation', () => {
+    service.setLocale('uz');
     const result = service.t('header.logo');
-    expect(result).toBe(dictionariesMap.en.header.logo);
+    expect(result).toBe(dictionariesMap['uz'].header.logo);
   });
 
-  it('should replace params correctly', () => {
+  it('should interpolate parameters', () => {
     service.setLocale('uz');
     const result = service.t('hero.title', { name: 'Devs' });
     expect(result).toBe('Xush kelibsiz, Devs!');
   });
 
-  it('should handle plurals correctly', () => {
-    service.setLocale('ru');
-    expect(service.t('common.items', { count: 0 })).toBe('Нет предметов');
-    expect(service.t('common.items', { count: 1 })).toBe('Один предмет');
-    expect(service.t('common.items', { count: 5 })).toBe('5 предметов');
+  describe('plural translations', () => {
+    beforeEach(() => service.setLocale('uz'));
+
+    it('should return zero form', () => {
+      const result = service.t('common.items', { count: 0 });
+      expect(result).toBe(dictionariesMap['uz'].common.items.zero);
+    });
+
+    it('should return one form', () => {
+      const result = service.t('common.items', { count: 1 });
+      expect(result).toBe(dictionariesMap['uz'].common.items.one);
+    });
+
+    it('should return many form', () => {
+      const result = service.t('common.items', { count: 5 });
+      expect(result).toBe('5 ta narsa');
+    });
   });
 
-  it('should warn if key is missing', () => {
-  let warnedMessage = '';
+  it('should store locale in localStorage', () => {
+    service.setLocale('ru');
+    expect(localStorage.getItem('app_locale')).toBe('ru');
+  });
 
-  const originalWarn = console.warn;
-  console.warn = (msg?: any, ...optionalParams: any[]) => {
-    warnedMessage = msg;
-  };
+  it('should fallback to uz if unknown locale', () => {
+    service.setLocale('fr' as Languages);
+    expect(service['locale']()).toBe('uz');
+  });
 
-  service.t('non.existing.key');
-
-  expect(warnedMessage).toBe('[i18n] Key not found: non.existing.key');
-
-  console.warn = originalWarn;
-});
-
+  it('should warn if key not found', () => {
+    spyOn(console, 'warn');
+    service.t('non.existing.key');
+    expect(console.warn).toHaveBeenCalledWith('[i18n] Key not found: non.existing.key');
+  });
 });

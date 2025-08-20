@@ -20,6 +20,14 @@
   <button>{{ 'hero.cta' | t }}</button>
 </section>
 
+<section class="plural-demo">
+  <h3>Plural Test</h3>
+  <p>{{ 'common.items' | t : { count: 0 } }}</p>
+  <p>{{ 'common.items' | t : { count: 1 } }}</p>
+  <p>{{ 'common.items' | t : { count: 5 } }}</p>
+</section>
+
+
 <section id="features" class="features">
   <div class="card">
     <h3>{{ 'features.fast' | t }}</h3>

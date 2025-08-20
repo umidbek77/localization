@@ -1,59 +1,53 @@
 # CustomI18nApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
+This is a **total i18n (internationalization) system** written with the help of the included **Angular 17+ library** and without using any storage. 
+The application supports three languages: **uz, ru, en**. The system is fast, UX-friendly and works in TypeScript strict mode.
 
-## Development server
+---
 
-To start a local development server, run:
+##  Goal
 
-```bash
-ng serve
-```
+- Develop your own i18n engine (ngx-translate, i18next, etc. are not used). 
+- Guarantee the same key-value tree in all languages via **type-check**. 
+- UI can immediately start the language and be reactive. 
+- Pluralization (plural) and parameterized translations. 
+- Language detection (navigator.language) and store in localStorage. 
+- Load language packs via lazy loading. 
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+##  File structure
+src/i18n/
+en.ts
+ru.ts
+uz.ts
+index.ts
+i18n.service.ts
+translate.pipe.ts
+locale-token.ts
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+##  Functionality
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Translation pipe/function:** 
+```html
+<h1>{{ 'header.logo' | t }}</h1>
+<p>{{ 'hero.title' | t : { name: 'Devs' } }}</p>
 
-```bash
-ng generate --help
-```
+ ## Launch
+ ng serve
 
-## Building
+ ## Build
+ ng build
 
-To build the project run:
+## For help
+ ng generate --help
 
-```bash
-ng build
-```
+  
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
 
-```bash
-ng test
-```
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -23,13 +23,21 @@ export class I18nService {
 
     if (typeof value === 'string') return this.interpolate(value, params);
 
-    if (typeof value === 'object' && params?.['count'] !== undefined) { // ['count'] bilan
-      const count = params['count'] as number; // index signature bilan
-      const plural = value as PluralDict;
-      if (count === 0 && plural.zero) return this.interpolate(plural.zero, params);
-      if (count === 1 && plural.one) return this.interpolate(plural.one, params);
+    if (typeof value === 'object' && params?.['count'] !== undefined) {
+  const count = params['count'] as number;
+  const plural = value as PluralDict;
+
+  switch (count) {
+    case 0:
+      if (plural.zero) return this.interpolate(plural.zero, params);
+      break;
+    case 1:
+      if (plural.one) return this.interpolate(plural.one, params);
+      break;
+    default:
       return this.interpolate(plural.many, params);
-    }
+  }
+}
 
     return JSON.stringify(value);
   }
@@ -41,14 +49,20 @@ export class I18nService {
   }
 
   private detectInitialLocale(): Languages {
-    if (typeof window !== 'undefined') {
+  switch (true) {
+    case (typeof window === 'undefined'):
+      return 'uz';
+
+    default:
       const saved = localStorage.getItem(this.storageKey) as Languages | null;
       if (saved && dictionariesMap[saved]) return saved;
+
       const navLang = navigator.language.slice(0, 2) as Languages;
       if (dictionariesMap[navLang]) return navLang;
-    }
-    return 'uz';
+
+      return 'uz';
   }
+}
 
   private interpolate(str: string, params?: Record<string, string | number>): string {
     if (!params) return str;

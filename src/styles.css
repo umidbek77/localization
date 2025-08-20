@@ -113,6 +113,39 @@ select:focus {
 }
 
 
+.plural-demo {
+  margin: 40px auto;
+  padding: 20px;
+  max-width: 500px;
+  border: 2px solid #4cafef;
+  border-radius: 12px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.plural-demo h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.plural-demo p {
+  font-size: 1.1rem;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  transition: 0.3s;
+}
+
+.plural-demo p:hover {
+  background: #e3f2fd;
+  border-color: #4cafef;
+}
+
+
 .features {
   display: flex;
   justify-content: center;
@@ -152,11 +185,11 @@ select:focus {
 .footer {
   text-align: center;
   padding: 30px;
-  background: #222;
-  color: #ddd;
+  background: linear-gradient(90deg, #0066ff, #00c6ff);
+  color: #fff;
 }
 
 .footer p {
   margin: 8px 0;
-  font-size: 14px;
+  font-size: 16px;
 }
